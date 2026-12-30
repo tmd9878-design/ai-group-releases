@@ -1,35 +1,45 @@
-# AI그룹 v3.0.3 — 공개 1개 피드(토큰 불필요) 단일 통합본
+# AI그룹 v3.0.4 — 공개 1개 피드(토큰 불필요) 단일 통합본
 
-- 산출물: `AI그룹_통합본_v3.0.3.zip` (게시 자산명 `AI_Group_v3.0.3.zip`, 같은 바이트)
-- 크기: 2505861 bytes · SHA-256: `24da62889304d1fdca3894b5347f9b24114ab3ec3ee18fa762839a2f91b7647b`
-- 봉인 구성: `app/__init__.py`(부트스트랩) · `app_core.dat`(봉인 98개 항목) · `integrity_manifest.json` · `run_app.py` · 자산 · 문서/런처
-- 매니페스트: edition `배포용` · version `3.0.3` · creator `제작자-김승환` · anchors `app/config.py`, `app/web_main.py`, `app/web/index.html`
+- 산출물: `AI그룹_통합본_v3.0.4.zip` (게시 자산명 `AI_Group_v3.0.4.zip`, 같은 바이트)
+- 크기: 2542418 bytes · SHA-256: `9c4b896d4a19093efc76d7f1dae281d329814e1918580023c50e7d8e55537828`
+- 봉인 구성: `app/__init__.py`(부트스트랩) · `app_core.dat`(봉인 항목) · `integrity_manifest.json` · `run_app.py` · 자산 · 문서/런처
+- 매니페스트: edition `배포용` · version `3.0.4` · creator `제작자-김승환` · anchors `app/config.py`, `app/web_main.py`, `app/web/index.html`
 
-## 게시 대상 (GitHub 공식 게시 완료)
-1) 공개 저장소 `tmd9878-design/ai-group-releases` · 릴리스 `v3.0.3`
-   - 자산: `AI_Group_v3.0.3.zip`, `latest.json`(= `verify/latest_public_v303.json`)
+## 게시 대상 (GitHub 공식 게시)
+1) 공개 저장소 `tmd9878-design/ai-group-releases` · 릴리스 `v3.0.4`
+   - 자산: `AI_Group_v3.0.4.zip`, `latest.json`
    - 4개 키(dist·laptop·personal·unified) 모두 같은 단일 자산(같은 크기·SHA-256)을 가리킴
-   - dist 키는 구버전 정규식 호환용 `filename: AI_Group_dist_v3.0.3.zip` + `download_url` → `AI_Group_v3.0.3.zip`
-2) 비공개 다리 저장소 `tmd9878-design/ai-group` · 릴리스 `v3.0.3` (기존 비공개 앱 1회 이사용)
-   - 자산: 같은 `AI_Group_v3.0.3.zip`, `latest.json`(= `verify/latest_private_bridge_v303.json`)
+   - dist 키는 구버전 정규식 호환용 `filename: AI_Group_dist_v3.0.4.zip` + `download_url` → `AI_Group_v3.0.4.zip`
+   - `rules.json` 은 변경 없음
+2) 비공개 다리 저장소 `tmd9878-design/ai-group` · 릴리스 `v3.0.4` (기존 비공개 앱 1회 이사용)
+   - 자산: 같은 `AI_Group_v3.0.4.zip`, `latest.json`
    - 구버전 개인/노트북 클라이언트는 `editions.<에디션>.edition` 값이 자신과 같아야 받으므로 bridge 매니페스트는 에디션별 `edition` 필드를 포함
 
-## v3.0.3 핵심 변경 (28건 통합 수리)
-- **사무실 통일**: 좌측 레일·상단바(`💬 사무실 [👤 대표님]`)·`← 사무실` 버튼·토스트·문서 전체를 `사무실`로 통일. 대화창 안쪽 탭 제목 `회의실` · 메모장 `[회의실로 보내기]` · 통합 문서실 안내 문구만 유지.
-- **상단바 호칭 버튼**: 클릭 → 작은 호칭 수정 팝업(Enter 저장 · 비우면 `대표님` · 설정과 실시간 동기화).
-- **기본 브라우저 강제**: `https://` 공식 발급 페이지와 `file:///…사용설명서.html#…` 를 Windows 기본 브라우저(레지스트리 UserChoice → 실행 파일)로 직접 엽니다.
-- **API 키 안내**: `비상 백업 ✓ (Groq · Gemini · OR)` 개별 표시 · 제공자별 안내 문구 분리 · Cloudflare `partial` · 접두사 자동 판별 시 탭·단계·URL·입력칸 즉시 동기 전환 · `Exa · Tavily` 줄바꿈 0건.
-- **마스터키 5종**: ① 작업실 ② 게시판 관리 ③ 내부 상태/진단 리포트 ④ 릴리스·무결성 점검 ⑤ 고급 설정 열람/초기화 — 전부 실제 클릭 팝업/이동 연결, 잠김 상태 호출 거부, 잠김 시 전용 버튼 DOM 미렌더.
-- **외부 AI(호두/호빵)**: 마스터키 없이 좌측 버튼으로 연동 설정 팝업 · 상태 문구 정상(연동 ON ↔ 연동 대기).
-- **유료 API (선택) 전용 팝업**: 키 접두사 자동 판별(겹치는 `sk-`는 직접 선택 안내) · 모델 프리셋/직접 입력 · 추론 강도 · 적용 범위(전체/선택 부서) · 웹 검색·이미지/비전 · 기본 OFF·과금 0원 · 키 평문 재노출 0.
-- **대화방**: 관리부·내 대화방 입력 도구 통일 · 목록 아래 큰 `[+ 개설]` · `[멤버 관리]`·`[← 사무실]` 위치 정리 · `💬 <방 제목>` 표시 · 🗑 대화방 삭제(확인 모달 + 목록/방 안).
-- **기타**: 6개 부서 대화방 `[+ 새 세션]`·중복 상단 `← 사무실` 제거 · 아이콘 인라인 SVG 교체 · `[영상 요약]`·`[🎨 이미지]` 2줄 템플릿 · `사각형 면적` · 관리부 일정 0건 정확 표시 · 플러그인 실제 `claude plugin install/uninstall` + 설명으로 찾기 · 사무실↔작업실 초안 분리.
+## v3.0.4 핵심 변경
+- **5건 수리**
+  - 유료 API 모달 `적용 범위` 체크박스 → 현행 6팀(분석팀 · 기획팀 · 개발팀 · 크리에이티브 · QA/검토팀 · 관리부). 저장된 구 부서 키(image/media/evolver) 호환 유지, v30 모달도 6팀 체크로 복원.
+  - 외부 AI(뮤즈) 고정 역할 문구 → `분석팀 · 크리에이티브 작업에 상시 협업합니다.`
+  - `QA/검토팀` 하단 입력창 버튼 순서 → 다른 부서와 동일하게 `[■ 중단] → [▶ 보내기]`.
+  - `내 대화방` 헤더 정리: `고른 N팀만 참여` 제거, 헤더는 `💬 <방 제목>` 한 줄, `[← 사무실]` 은 참여 팀 줄 오른쪽 끝(좁은 860×640 도 flex-wrap).
+  - `규칙 · 키` 3단 압축 → **큰 탭 4개**로 각각 한 페이지 전체: `🧠 핵심 원칙판` · `💎 API 키 자동 인식 · 우선순위` · `🔑 마스터키 (5종)` · `📝 오답노트·자율학습`.
+- **0원 사후 학습 · 무한 발전 엔진** (`app/core/dept_learning.py`)
+  - 저장: `data/dept_lessons/<team>.json` 6팀 + `_meta.json` — 개수 제한 없음 · 업데이트/정리 시 100% 보존.
+  - 작업 완료 직후 백그라운드 데몬 사후 리뷰(즉시 반환 · 흐름 지연 0) · 일상 대화/단답 자동 스킵 · 치명 결함만 🔔 1줄.
+  - 유휴 자율 교차 피드백(기본 ON · 유휴 10분 후 25분 간격 · 작업 중 즉시 양보 · 하루 무료 예산 30회 · 429/오프라인 조용한 백오프).
+  - 콜드 스타트: 과거 산출물·노트가 0건이어도 6개 팀 실전 시나리오 30개를 순환하며 학습.
+  - 전 부서 자유 교차 피드백(6팀 상호 · 고정 짝 없음): 리뷰어 부서는 라운드마다 순환, 나머지 5개 팀 전부를 자유롭게 피드백.
+  - 폐루프: 주입한 노트 `applied_count` 추적 → 사후 리뷰에서 `resolved` 2회 연속이면 `보완 완료(verified_fixed)`, `recurred` 면 `hits+1 · fixed_streak=0` → 승격 제안.
+  - 승격 제안(반복 2회 이상): 마스터키 해제 상태에서만 `[핵심 원칙판에 추가]`/`[무시]` — 자동 반영 0건 · CLAUDE.md 30줄 상한.
+  - LLM 위키식 선택 주입: 현재 프롬프트 키워드와 매칭되는 상위 최대 3줄만 주입(노트 1,000개도 토큰 안전).
+  - 무료 AI(Gemini · Groq)만 사용 — 유료 API 자동 호출 금지.
+- **신규 도구 3종 실제 설치·배선 + 조건부 3종 정직 표시**
+  - `archify`(스킬 · git clone subpath `archify` → `~/.claude/skills/archify`) · `markitdown-mcp`(uvx · `claude mcp add --scope user`) · `repomix`(npx + Node 22+ · Windows PowerShell 버그 회피 `add-json`).
+  - `headroom` · `gstack` · `serena` 는 사전 조건(런타임 검사) 미충족 시 `[설치 불가 · 사전 조건 필요]` 로 정직 표시(가짜 성공 0건), 설치 감지 시에만 담당 부서 프롬프트에 자동 사용 지침.
+  - 플러그인 배선 감사 45종 전부 배선(미배선 0건).
 
-## 보존된 v3.0.2 기능
-- Claude Code CLI 본체 + 플러그인 백그라운드 자동 동기화(`plugin_sync.py`)
-- 공개 1개 피드 자동 업데이트(설정 카드 · 상단 슬림 띠 · 🔔 알림 3곳 입구) · `apply_update.py` `unified` 지원
+## 보존된 v3.0.3 기능
+- Claude Code CLI 메인 + 플러그인 백그라운드 자동 동기화 · 공개 1개 피드 자동 업데이트 · 마스터키 5종 · 유료 API 전용 팝업 · 사무실 통일 · 상단바 호칭 버튼 · 기본 브라우저 강제 · API 안내 정밀화.
 
 ## 부가 파일
-- `release_notes_v303.txt`: 릴리스 본문
-- 검증 기록: `audit_v303_result.json`, `migration_v303_result.json`, `e2e_v303_result.json`, `build_unified_v303_info.json`, `v30_button_audit.json`, `audit_stdout.txt`, `button_audit_stdout.txt`
-- 검수 캡처 10장: `AI그룹_v3.0.3_회의실_호칭버튼_검수.png`, `AI그룹_v3.0.3_규칙_잠김상태_검수.png`, `AI그룹_v3.0.3_규칙_마스터키해제_검수.png`, `AI그룹_v3.0.3_외부AI연동팝업_검수.png`, `AI그룹_v3.0.3_계산기_사각형면적_검수.png`, `AI그룹_v3.0.3_관리부_통일화면_검수.png`, `AI그룹_v3.0.3_내대화방_통일화면_검수.png`, `AI그룹_v3.0.3_QA대화방_깔끔헤더_검수.png`, `AI그룹_v3.0.3_좁은화면860_검수.png`, `AI그룹_v3.0.3_유료API모달_검수.png`
+- 검증 기록: `audit_v304_result.json`, `migration_v304_result.json`, `e2e_v304_result.json`, `build_unified_v304_info.json`, `v30_button_audit.json`, `live_v304_result.json`, `live_smoke_v304_result.json`
+- 검수 캡처: `AI그룹_v3.0.4_유료API모달_6팀.png`, `AI그룹_v3.0.4_외부AI연동팝업.png`, `AI그룹_v3.0.4_QA대화방_하단버튼순서.png`, `AI그룹_v3.0.4_내대화방_헤더정리.png`, `AI그룹_v3.0.4_규칙키_탭1_핵심원칙판.png`, `AI그룹_v3.0.4_규칙키_탭2_API키.png`, `AI그룹_v3.0.4_규칙키_탭3_마스터키.png`, `AI그룹_v3.0.4_규칙키_탭4_오답노트자율학습.png`, `AI그룹_v3.0.4_규칙키_탭1_860.png`
