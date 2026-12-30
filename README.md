@@ -1,21 +1,27 @@
-# AI그룹 v3.0.4 — 공개 1개 피드(토큰 불필요) 단일 통합본
+# AI그룹 v3.0.5 — 공개 1개 피드(토큰 불필요) 단일 통합본
 
-- 산출물: `AI그룹_통합본_v3.0.4.zip` (게시 자산명 `AI_Group_v3.0.4.zip`, 같은 바이트)
-- 크기: 2542418 bytes · SHA-256: `9c4b896d4a19093efc76d7f1dae281d329814e1918580023c50e7d8e55537828`
+- 산출물: `AI그룹_통합본_v3.0.5.zip` (게시 자산명 `AI_Group_v3.0.5.zip`, 같은 바이트)
+- 크기: 2594925 bytes · SHA-256: `a2a99243db2ce6d9f2f70b6c3008f29774586de4b1d0101082212a7174b8d7c2`
 - 봉인 구성: `app/__init__.py`(부트스트랩) · `app_core.dat`(봉인 항목) · `integrity_manifest.json` · `run_app.py` · 자산 · 문서/런처
-- 매니페스트: edition `배포용` · version `3.0.4` · creator `제작자-김승환` · anchors `app/config.py`, `app/web_main.py`, `app/web/index.html`
+- 매니페스트: edition `배포용` · version `3.0.5` · creator `제작자-김승환` · anchors `app/config.py`, `app/web_main.py`, `app/web/index.html`
+
+
+## v3.0.5 핵심 변경 (요약)
+- ⚡ **확장 도구 원클릭 자동 설치기**: `app/core/ext_oneclick_installer.py` · `tools/setup_extensions_oneclick.py` · `확장도구_원클릭설치.bat` — 공통 런타임(Git·Node.js 22+·uv·Bun) + 6개 도구(headroom-ai·serena-agent·markitdown·repomix·gstack·archify) · 이미 설치된 항목 자동 스킵 · 관리자 권한 불필요 · 실행 직후 PATH 즉시 갱신 · `claude mcp add-json --scope user` + `claude mcp list` 검증 · 실패해도 다음 단계 계속 · 완료 후 3초 카운트다운 자동 재시작(취소 가능) · 상태 `data/ext_oneclick_state.json`.
+- **실기기 버그 수정 13건**: 보관함 저장 창 미오픈(`file_types=None` 제거) · 보관함 내부/임시 파일 제외 · `markitdown-mcp` 가짜 오류(MCP 전용 설치 판정) · `"안녕"` 40초 지연(casual_group FreeLLMAPI 직통·`CASUAL_GROUP_MAX_TOKENS=1600`) · QA 스트리밍 문장 반복 루프 가드 · 문서실 양식 중첩(교체 방식) · 좌측 대화방 방 제목/행 전체 클릭 · 상단 중복 `[+ 대화방 개설]` 제거 · 관리부 `[← 사무실]` · 회의실 업데이트팀→관리부 통합 · 자율학습 무료 5단 체인+실패 사유 · 승격/무시 마스터키 없이 본인 PC 원칙판 반영 · 반복 승격 제안 Google Sheet 비동기 기록.
+- **PPT 품질 대수술**: `app/core/pptx_quality.py`(`audit_pptx_quality`) · `app/assets/pptx_helpers.py` · AI그룹 실제 팩트 시트 · workflow 실물 PPTX 품질 게이트 연결(불량 시 issues 재작업 반려).
 
 ## 게시 대상 (GitHub 공식 게시 완료)
-1) 공개 저장소 `tmd9878-design/ai-group-releases` · 릴리스 `v3.0.4`
-   - 자산: `AI_Group_v3.0.4.zip`, `latest.json`
+1) 공개 저장소 `tmd9878-design/ai-group-releases` · 릴리스 `v3.0.5`
+   - 자산: `AI_Group_v3.0.5.zip`, `latest.json`
    - 4개 키(dist·laptop·personal·unified) 모두 같은 단일 자산(같은 크기·SHA-256)을 가리킴
-   - dist 키는 구버전 정규식 호환용 `filename: AI_Group_dist_v3.0.4.zip` + `download_url` → `AI_Group_v3.0.4.zip`
+   - dist 키는 구버전 정규식 호환용 `filename: AI_Group_dist_v3.0.5.zip` + `download_url` → `AI_Group_v3.0.5.zip`
    - `rules.json` 은 변경 없음
-2) 비공개 다리 저장소 `tmd9878-design/ai-group` · 릴리스 `v3.0.4` (기존 비공개 앱 1회 이사용)
-   - 자산: 같은 `AI_Group_v3.0.4.zip`, `latest.json`
+2) 비공개 다리 저장소 `tmd9878-design/ai-group` · 릴리스 `v3.0.5` (기존 비공개 앱 1회 이사용)
+   - 자산: 같은 `AI_Group_v3.0.5.zip`, `latest.json`
    - 구버전 개인/노트북 클라이언트는 `editions.<에디션>.edition` 값이 자신과 같아야 받으므로 bridge 매니페스트는 에디션별 `edition` 필드를 포함
 
-## v3.0.4 핵심 변경
+## v3.0.4 핵심 변경 (이전 버전 누적 기능 요약)
 - **5건 수리**
   - 유료 API 모달 `적용 범위` 체크박스 → 현행 6팀(분석팀 · 기획팀 · 개발팀 · 크리에이티브 · QA/검토팀 · 관리부). 저장된 구 부서 키(image/media/evolver) 호환 유지, v30 모달도 6팀 체크로 복원.
   - 외부 AI(뮤즈) 고정 역할 문구 → `분석팀 · 크리에이티브 작업에 상시 협업합니다.`
@@ -41,5 +47,5 @@
 - Claude Code CLI 메인 + 플러그인 백그라운드 자동 동기화 · 공개 1개 피드 자동 업데이트 · 마스터키 5종 · 유료 API 전용 팝업 · 사무실 통일 · 상단바 호칭 버튼 · 기본 브라우저 강제 · API 안내 정밀화.
 
 ## 부가 파일
-- 검증 기록: `audit_v304_result.json`, `migration_v304_result.json`, `e2e_v304_result.json`, `build_unified_v304_info.json`, `v30_button_audit.json`, `live_v304_result.json`, `live_smoke_v304_result.json`
-- 검수 캡처: `AI그룹_v3.0.4_유료API모달_6팀.png`, `AI그룹_v3.0.4_외부AI연동팝업.png`, `AI그룹_v3.0.4_QA대화방_하단버튼순서.png`, `AI그룹_v3.0.4_내대화방_헤더정리.png`, `AI그룹_v3.0.4_규칙키_탭1_핵심원칙판.png`, `AI그룹_v3.0.4_규칙키_탭2_API키.png`, `AI그룹_v3.0.4_규칙키_탭3_마스터키.png`, `AI그룹_v3.0.4_규칙키_탭4_오답노트자율학습.png`, `AI그룹_v3.0.4_규칙키_탭1_860.png`
+- 검증 기록: `audit_v305_result.json`, `migration_v305_result.json`, `e2e_v305_result.json`, `build_unified_v305_info.json`, `v30_button_audit.json`, `live_v305_result.json`, `live_smoke_v305_result.json`
+- 검수 캡처: `AI그룹_v3.0.5_원클릭설치_진행모달.png`, `AI그룹_v3.0.5_원클릭설치_완료재시작카운트.png`, `AI그룹_v3.0.5_설정_원클릭설치버튼.png`, `AI그룹_v3.0.5_플러그인모달_원클릭상태.png`, `AI그룹_v3.0.5_유료API모달_6팀.png`, `AI그룹_v3.0.5_외부AI연동팝업_6개부서.png`, `AI그룹_v3.0.5_QA대화방_하단버튼순서.png`, `AI그룹_v3.0.5_내대화방_헤더정리.png`, `AI그룹_v3.0.5_좌측대화방_방제목.png`, `AI그룹_v3.0.5_관리부_사무실복귀버튼.png`, `AI그룹_v3.0.5_관리부_통일화면.png`, `AI그룹_v3.0.5_규칙키_탭1_핵심원칙판.png`, `AI그룹_v3.0.5_규칙키_탭1_860.png`, `AI그룹_v3.0.5_규칙키_탭2_API키.png`, `AI그룹_v3.0.5_규칙키_탭3_마스터키.png`, `AI그룹_v3.0.5_규칙키_탭4_오답노트자율학습.png`, `AI그룹_v3.0.5_규칙키_탭4_승격버튼.png`, `AI그룹_v3.0.5_계산기_사각형면적.png`
