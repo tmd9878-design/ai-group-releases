@@ -5,7 +5,7 @@
 - 봉인 구성: `app/__init__.py`(부트스트랩) · `app_core.dat`(봉인 항목) · `integrity_manifest.json` · `run_app.py` · 자산 · 문서/런처
 - 매니페스트: edition `배포용` · version `3.0.4` · creator `제작자-김승환` · anchors `app/config.py`, `app/web_main.py`, `app/web/index.html`
 
-## 게시 대상 (GitHub 공식 게시)
+## 게시 대상 (GitHub 공식 게시 완료)
 1) 공개 저장소 `tmd9878-design/ai-group-releases` · 릴리스 `v3.0.4`
    - 자산: `AI_Group_v3.0.4.zip`, `latest.json`
    - 4개 키(dist·laptop·personal·unified) 모두 같은 단일 자산(같은 크기·SHA-256)을 가리킴
