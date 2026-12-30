@@ -1,27 +1,21 @@
-# AI그룹 배포용 릴리즈
+# AI그룹 v3.0.1 — 공개 1개 피드(토큰 불필요) 단일 통합본
 
-제작자-김승환
+- 산출물: `AI그룹_통합본_v3.0.1.zip` (게시 자산명 `AI_Group_v3.0.1.zip`, 같은 바이트)
+- 크기: 2459461 bytes · SHA-256: `009e3ffc05d9ca1e0e6cd62c3ad6846108162abcdcb1ad40ca773d09e7fdf9fa`
+- 봉인 구성: `app/__init__.py`(부트스트랩) · `app_core.dat`(봉인 97개 항목) · `integrity_manifest.json` · `run_app.py` · 자산 · 문서/런처
+- 매니페스트: edition `배포용` · version `3.0.1` · creator `제작자-김승환` · anchors `app/config.py`, `app/web_main.py`, `app/web/index.html`
 
-AI그룹(데스크톱 AI 협업 프로그램) **배포용**의 0원 자동 업데이트 전용 공개 릴리즈 저장소입니다.
-봉인된 배포용 파일(`AI_Group_dist_vX.Y.Z.zip`)과 `latest.json` 만 제공합니다. (소스 코드 없음)
+## 게시 대상 (GitHub 공식 게시 완료)
+1) 공개 저장소 `tmd9878-design/ai-group-releases` · 릴리스 `v3.0.1`
+   - 자산: `AI_Group_v3.0.1.zip`, `latest.json`(= `verify/latest_public_v301.json`)
+   - 4개 키(dist·laptop·personal·unified) 모두 같은 단일 자산(같은 크기·SHA-256)을 가리킴
+   - dist 키는 구버전 정규식 호환용 `filename: AI_Group_dist_v3.0.1.zip` + `download_url` → `AI_Group_v3.0.1.zip`
+2) 비공개 다리 저장소 `tmd9878-design/ai-group` · 릴리스 `v3.0.1` (기존 비공개 앱 1회 이사용)
+   - 자산: 같은 `AI_Group_v3.0.1.zip`, `latest.json`(= `verify/latest_private_bridge_v301.json`)
+   - 구버전 개인/노트북 클라이언트는 `editions.<에디션>.edition` 값이 자신과 같아야 받으므로 bridge 매니페스트는 에디션별 `edition` 필드를 포함
 
-## 최신 버전 — v3.0.0
-
-- **🏢 단일 통합본 (6개 특화 팀)**: 분석팀 · 기획팀 · 개발팀 · 크리에이티브 · QA/검토팀 · 관리부 · Claude Code CLI 100% 메인 · 권한 auto 고정 · 5단 무료 비상 백업
-- **🎨 v3 UI**: 다크 타이틀바(`AI그룹 · 제작자-김승환 · v3.0`) · 파란 아이콘 레일(작업실(마스터키 ON) · 회의실 · 보관함 · 일정 · 규칙 · API · 게시판 · 메모장 · 계산기 · 로드뷰 + 하단 알림 · 설정) · 252px 6팀 패널 · 큰 입력칸(92~220px 휠 스크롤) · 복사/붙여넣기 · 우클릭 메뉴 · 3초 토스트 · 알림함
-- **📦 보관함 · 📄 통합 문서실**: 핵심 결과물 자동 수집 · 다운로드 · 삭제 · ZIP 묶음 / 문서실 6칸(엑셀 · PDF · PPT · 워드 · 한글 · 문서 변환 양방향) / 전역 자동 OCR + 손글씨 2단 비전 OCR(동의 가드 · `[확인 필요]`)
-- **📅 일정 · 📝 메모장 · 🧮 계산기 · 🗺 로드뷰 · 📌 게시판**: 월간 달력 · 주간표 · 목록 · 간트차트(+ 일정 추가가 `◀ 2026년 12월 ▶` 왼쪽) / 메모장(빈 화면 가운데 버튼 → 목록이 있으면 왼쪽 옆으로 자동 이동, 자동 저장) / 계산기(㎡ · ㎥ · VAT · 삼각형 · 사다리꼴)
-- **🗂 관리부 브리핑**: 실행 시 하루 1회 관리부 브리핑 자동 팝업(최전면 대화창 크기 · 설정 ON/OFF · 원문은 관리부 대화방에 보존 · `data/daily_briefing_state.json`)
-- **🧠 핵심 원칙 + 기억**: 핵심 원칙판 `CLAUDE.md` 14/30줄 ↔ `MemoryStore` 무제한 기억 동기화 · 진실 · 증거 · 품질 게이트(반박 · 토론 제거 · `grill-me` 질문 게이트) · 관리부 미확인은 `미확인 (사유)` 그대로
-- **🧩 플러그인 100% 배선**: 39종 등록 · 미배선 0건 · 조건부 자동 ON 2종(`korean-tax-calc-mcp` 세금 · 세무 질문 시 / `agent-reach` 유튜브 · 웹 · SNS · GitHub 링크 시) · `claude-mem` 기본 제외 · `data/custom_plugins.json` 백업/롤백
-- **🧹 구버전 정리**: v2.9.x → v3.0 업그레이드 시 폐기 파일 자동 청소(사용자 데이터 화이트리스트 보호) · `AI그룹_완전제거.bat` 사용자 자료 백업 보존
-- **✅ 검증**: 전체 unittest 2,439건 통과(신규 `test_v30_unified.py` 46건 포함) · Playwright E2E 27/27(1280×800 · 860×640 · 다크 모드 · 콘솔/페이지 오류 0 · 가로 넘침 0) · py_compile/AST/누출 감사 0건
-
-## 최신 버전 받기
-
-1. [Releases](../../releases/latest) 페이지에서 최신 `AI_Group_dist_vX.Y.Z.zip` 파일을 내려받습니다.
-2. ZIP 을 풀고 `처음_설치하기.bat` (또는 `AI그룹.bat`)을 실행합니다.
-3. 이미 v2.9.18 이상을 쓰고 있으면 앱 상단 배너 `✨ 새 버전 업데이트 가능!` → 사이드바 `[지금 업데이트]` 로 자동 업데이트됩니다. (`v2.9.26 → v3.0.0` 자동 업데이트 검증 완료 · 사용자 `data/` · `outputs/` · 설정은 그대로 보존)
-
-- 100% 무료(0원) 전용 · 개인정보 · API 키 없음
-- 업데이트는 `data/` · `outputs/` · 로그 · DB · 인증 파일을 절대 건드리지 않으며, 문제가 생기면 이전 버전으로 자동 되돌립니다.
+## 부가 파일
+- `rules.json`(= `verify/rules_v1.json`): 공개 `main` 브랜치용 원격 핵심 원칙판 v1(기본 14줄) — 앱이 실행 시 + 10분마다 토큰 없이 조회해 버전이 높을 때만 반영
+- `release_notes_v301.txt`: 릴리스 본문
+- 검증 기록: `VERIFY_SUMMARY.md`, `audit_v301_result.json`, `migration_v301_result.json`, `e2e_v301_result.json`, `build_unified_v301_info.json`
+- 최종 갱신(2026-12-30): 좌측 상단 공식 AI그룹 아이콘 · 팀 공용 아이콘(패널/답변 카드/대화방 헤더) · 설정 앱 정보 2줄(버전·제작자) · 860px 관리부 부제/계산기 [값 넣기] 잘림 수정 반영
