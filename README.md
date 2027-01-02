@@ -34,7 +34,7 @@
 - 마이그레이션 `verify_migration_v308.py`: **13/13 PASS** (2.9.26·3.0.0·3.0.1~3.0.7 → 3.0.8 + fresh)
 - 봉인 스모크: `sealed_vault_smoke_v308.py` ok · `sealed_features_smoke_v308.py` ok (ZIP 압축 해제본에서 8종 기능 동작 확인)
 - 게시 전 교차 검수 `precheck_v308_result.json`: `PRECHECK_OK true` · PII 0건
-- 라이브 검증: 공식 게시 직후 비인증 `releases/latest/download/latest.json` · ZIP · README 실측과 실제 `auto_updater.py` `v3.0.7 → v3.0.8` 스테이징 스모크를 실행 예정(결과는 게시 직후 README 재커밋에 반영)
+- 라이브 스테이징 스모크: **통과** — 공식 게시 직후 비인증 공개 피드 실측(`latest.json` HTTP 200 · version 3.0.8 · creator 제작자-김승환 · ZIP HTTP 200 · 크기/SHA-256 일치 · 51 엔트리 · `testzip=None` · `.bat`/`.cmd` 9종 CRLF/무BOM) 및 실제 `auto_updater.py` 로 `v3.0.7 → v3.0.8` 감지·다운로드·스테이징(SHA-256 일치) → `apply_update.py --no-relaunch` 적용 후 v3.0.8 반영 · 가짜 사용자 데이터 무손상 확인
 - `.ps1` 2종(`uninstall_aigroup.ps1`, `tools/rea_master_setup.ps1`)은 v3.0.7 과 바이트 동일(무수정 · BOM+CRLF 유지). 이 환경에 `pwsh` 바이너리가 없어 PowerShell 파서 검증은 미실행.
 
 ## 게시 대상 (GitHub 공식 게시 완료)
